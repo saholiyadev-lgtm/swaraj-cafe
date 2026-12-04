@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Swaraj Cafe — Digital Menu</title>
-
+  <title>Swaraj Cafe – Digital Menu</title>
+  
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
+  
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  
   <!-- QRCode.js CDN for Table QR Generator -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -21,954 +21,333 @@
       theme: {
         extend: {
           colors: {
-            obsidian: {
-              950: '#0d0d10',
-              900: '#141418',
-              850: '#1a1a20',
-              800: '#22222a',
-              700: '#2e2e38',
-            },
-            gold: {
-              300: '#f3d77c',
-              400: '#e5c158',
-              500: '#d4af37',
-              600: '#b89225',
-            },
-            ambertea: {
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
-            }
+            brandBg: '#F5F7F1',
+            brandSurface: '#FFFFFF',
+            brandCard: '#FFFFFF',
+            brandForest: '#1A2E22',
+            brandSage: '#3F624C',
+            brandSageLight: '#E3EADF',
+            brandAmber: '#C68B2C',
+            brandMuted: '#5C6E60',
+            brandBorder: '#E2E8DE',
           },
           fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
           }
         }
       }
     }
   </script>
-
   <style>
-    html {
-      scroll-behavior: smooth;
-      background-color: #0d0d10;
+    body {
+      background-color: #F5F7F1;
+      color: #1A2E22;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
-
-    /* Hide scrollbar for horizontal category pills */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Glassmorphism header */
-    .glass-bar {
-      background: rgba(13, 13, 16, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-    }
-
-    /* Luxury menu item card */
-    .menu-card {
-      background: linear-gradient(145deg, rgba(26, 26, 32, 0.92), rgba(20, 20, 24, 0.98));
-      border: 1px solid rgba(212, 175, 55, 0.14);
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .menu-card:hover {
-      border-color: rgba(212, 175, 55, 0.38);
-      box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.65);
-    }
-
-    /* Pure Veg Dot-in-Square Indicator */
-    .veg-mark {
-      width: 15px;
-      height: 15px;
-      border: 1.5px solid #22c55e;
-      border-radius: 3px;
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .veg-icon {
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid #16a34a;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      border-radius: 2px;
+      background: white;
     }
-    .veg-mark::after {
+    .veg-icon::after {
       content: '';
-      width: 7px;
-      height: 7px;
-      background-color: #22c55e;
+      width: 6px;
+      height: 6px;
+      background-color: #16a34a;
       border-radius: 50%;
-    }
-
-    /* Print Styles: Only print the Swaraj Cafe Table Standee Card */
-    @media print {
-      body * {
-        visibility: hidden !important;
-      }
-      #printableStandee,
-      #printableStandee * {
-        visibility: visible !important;
-      }
-      #printableStandee {
-        position: fixed !important;
-        left: 50% !important;
-        top: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        width: 340px !important;
-        border: 2px solid #d4af37 !important;
-        box-shadow: none !important;
-        background: #ffffff !important;
-        color: #111111 !important;
-        padding: 28px !important;
-        border-radius: 20px !important;
-      }
     }
   </style>
 </head>
+<body class="pb-28">
 
-<body class="bg-obsidian-950 text-stone-100 font-sans min-h-screen flex flex-col antialiased selection:bg-gold-500 selection:text-obsidian-950 pb-24">
-
-  <!-- TOP STICKY HEADER -->
-  <header class="sticky top-0 z-40 glass-bar border-b border-gold-500/15">
-    <div class="max-w-[680px] mx-auto px-4 pt-3.5 pb-3">
-      <!-- Brand Row -->
-      <div class="flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <!-- Custom Luxury Tea Cup Emblem SVG -->
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold-400 via-gold-500 to-ambertea-600 p-[1.5px] shadow-lg shadow-gold-500/15 shrink-0">
-            <div class="w-full h-full bg-obsidian-900 rounded-[14.5px] flex items-center justify-center">
-              <svg class="w-6 h-6 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
-                <path d="M3 8h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8z"/>
-                <path d="M7 2c0 1.5 1.5 1.5 1.5 3"/>
-                <path d="M11 2c0 1.5 1.5 1.5 1.5 3"/>
-              </svg>
-            </div>
-          </div>
-
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-white leading-none">
-                Swaraj Cafe
-              </h1>
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                100% PURE VEG
-              </span>
-            </div>
-            <p class="text-[11px] sm:text-xs text-stone-400 mt-1 truncate">
-              Signature Chai &bull; Coffee &bull; Bites
-            </p>
-          </div>
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-[#F5F7F1]/95 backdrop-blur-md border-b border-brandBorder px-4 py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-brandForest text-brandSurface font-serif text-xl font-bold flex items-center justify-center border border-brandSage/30 shadow-sm">
+          S
         </div>
-
-        <!-- Table QR Button -->
-        <button
-          id="openQrBtn"
-          type="button"
-          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-gold-500/30 text-gold-400 text-xs font-semibold transition active:scale-95 shadow-sm"
-          title="Open Swaraj Cafe Table QR Generator"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-            <path d="M14 14h3v3h-3zM20 14h1v3h-1zM14 20h3v1h-3zM19 19h2v2h-2z"/>
-          </svg>
-          <span>Table QR</span>
-        </button>
+        <div>
+          <h1 class="font-serif text-xl font-bold text-brandForest tracking-wide leading-tight">Swaraj Cafe</h1>
+          <p class="text-[11px] text-brandSage font-medium flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span> Open • Pure Veg Artisan Cafe
+          </p>
+        </div>
       </div>
-
-      <!-- Search + Bestsellers Toggle Row -->
-      <div class="mt-3 flex items-center gap-2">
-        <div class="relative flex-grow">
-          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/>
-            <path d="m21 21-4.3-4.3"/>
-          </svg>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Search chai, bun maska, maggi, shakes..."
-            class="w-full bg-obsidian-900/95 text-sm text-stone-100 placeholder-stone-500 pl-10 pr-9 py-2.5 rounded-xl border border-obsidian-700 focus:outline-none focus:border-gold-500/70 transition"
-          />
-          <button
-            id="clearSearchBtn"
-            type="button"
-            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white p-1"
-            aria-label="Clear search"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M18 6 6 18M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
-
-        <!-- Bestsellers Only Toggle Chip -->
-        <button
-          id="bestsellerToggle"
-          type="button"
-          class="shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-obsidian-700 bg-obsidian-900 text-stone-300 text-xs font-semibold transition active:scale-95"
-        >
-          <svg class="w-3.5 h-3.5 text-gold-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
-          </svg>
-          <span class="hidden sm:inline">Bestsellers</span>
-          <span class="sm:hidden">Top</span>
-        </button>
-      </div>
-
-      <!-- Horizontal Scrollable Category Pills -->
-      <nav aria-label="Menu categories" class="mt-3 -mx-4 px-4">
-        <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </nav>
+      <button onclick="openQrModal()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-brandSageLight text-brandForest border border-brandSage/30 hover:bg-brandSage hover:text-white transition flex items-center gap-1">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+        Table QR
+      </button>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="flex-grow max-w-[680px] mx-auto w-full px-4 pt-5 space-y-6">
-
-    <!-- Luxury Welcome Banner -->
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-obsidian-850 via-obsidian-900 to-obsidian-950 border border-gold-500/25 p-5 shadow-xl">
-      <div class="relative z-10 flex items-center justify-between gap-4">
-        <div>
-          <p class="text-[11px] uppercase tracking-[0.2em] text-gold-400 font-semibold">
-            A Place To Talk &bull; Pure Veg Indian Cafe
-          </p>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-white mt-1">
-            Freshly Brewed Desi Chai &amp; Warm Bites
-          </h2>
-          <p class="text-xs sm:text-sm text-stone-400 mt-1.5 max-w-md leading-relaxed">
-            Tap <span class="text-gold-400 font-semibold">+ Add</span> on any item to build your table shortlist and read your order effortlessly to your server.
-          </p>
-        </div>
-        <!-- Subtle Decorative SVG -->
-        <div class="hidden sm:flex w-16 h-16 rounded-2xl bg-gold-500/10 border border-gold-500/20 items-center justify-center shrink-0">
-          <svg class="w-9 h-9 text-gold-400/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
-            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
-            <line x1="6" y1="1" x2="6" y2="4"/>
-            <line x1="10" y1="1" x2="10" y2="4"/>
-            <line x1="14" y1="1" x2="14" y2="4"/>
-          </svg>
-        </div>
+  <!-- HERO BANNER -->
+  <section class="max-w-md mx-auto px-4 mt-3">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brandForest to-brandSage p-5 text-white shadow-md">
+      <div class="relative z-10">
+        <span class="text-[10px] font-bold uppercase tracking-widest bg-brandAmber text-brandForest px-2 py-0.5 rounded-full">Swaraj Special</span>
+        <h2 class="font-serif text-2xl font-bold mt-2">Authentic Kulhad Chai & Desi Bites</h2>
+        <p class="text-xs text-brandSageLight mt-1 font-light">Brewed fresh with whole spices & organic tea leaves.</p>
       </div>
-      <div class="pointer-events-none absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-gold-500/10 blur-2xl"></div>
-    </section>
+      <div class="absolute -right-6 -bottom-6 w-28 h-28 bg-brandAmber/10 rounded-full blur-xl pointer-events-none"></div>
+    </div>
+  </section>
 
-    <!-- Dynamic Menu Sections -->
-    <div id="menuContainer" class="space-y-7">
-      <!-- Populated dynamically via JS -->
+  <!-- SEARCH BAR & BESTSELLER TOGGLE -->
+  <section class="max-w-md mx-auto px-4 mt-4 space-y-3">
+    <div class="relative">
+      <input type="text" id="searchInput" oninput="filterMenu()" placeholder="Search chai, maska, maggi, coffee..." 
+        class="w-full pl-10 pr-4 py-2.5 bg-brandSurface border border-brandBorder rounded-xl text-sm text-brandForest placeholder-brandMuted focus:outline-none focus:border-brandSage shadow-sm">
+      <svg class="w-4 h-4 absolute left-3.5 top-3 text-brandMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
     </div>
 
-    <!-- Empty Search State -->
-    <div id="emptyState" class="hidden text-center py-14 px-4 rounded-2xl bg-obsidian-900/60 border border-obsidian-800">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-obsidian-850 border border-gold-500/20 flex items-center justify-center text-gold-400 mb-3">
-        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/>
-          <path d="m21 21-4.3-4.3"/>
-        </svg>
+    <div class="flex items-center justify-between text-xs">
+      <div class="flex items-center gap-2">
+        <span class="veg-icon"></span>
+        <span class="text-brandForest font-medium">100% Pure Veg</span>
       </div>
-      <h3 class="font-serif text-lg font-semibold text-white">No matching items found</h3>
-      <p class="text-xs text-stone-400 mt-1">Try searching for "Kulhad", "Bun Maska", "Maggi", or reset your filters.</p>
-      <button
-        id="resetFiltersBtn"
-        type="button"
-        class="mt-4 px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-bold transition"
-      >
-        Show Full Menu
+      <button id="bestsellerToggle" onclick="toggleBestseller()" class="px-3 py-1 rounded-full border border-brandBorder bg-brandSurface text-brandMuted hover:text-brandForest transition font-medium">
+        ⭐ Bestsellers Only
       </button>
     </div>
+  </section>
 
+  <!-- CATEGORY SCROLL PILLS -->
+  <section class="max-w-md mx-auto px-4 mt-4">
+    <div id="categoryPills" class="flex space-x-2 overflow-x-auto no-scrollbar pb-1">
+      <!-- Generated Dynamically -->
+    </div>
+  </section>
+
+  <!-- MENU CONTENT CONTAINER -->
+  <main class="max-w-md mx-auto px-4 mt-4 space-y-6" id="menuContainer">
+    <!-- Menu categories and items rendered dynamically -->
   </main>
 
-  <!-- FOOTER -->
-  <footer class="mt-12 border-t border-gold-500/15 bg-obsidian-900/50">
-    <div class="max-w-[680px] mx-auto px-4 py-8 text-center space-y-2.5">
-      <p class="font-serif text-lg font-bold text-gold-400">Swaraj Cafe</p>
-      <p class="text-xs text-stone-300 font-medium">
-        Swaraj Cafe &bull; All prices inclusive of taxes &bull; Pure Veg
-      </p>
-      <p class="text-[11px] text-stone-500">
-        Open Daily: 7:00 AM &ndash; 11:30 PM &bull; Follow us @swarajcafe
-      </p>
-    </div>
-  </footer>
-
-  <!-- FLOATING MINI ORDER / ESTIMATE TRAY -->
-  <div id="orderTray" class="fixed bottom-4 left-0 right-0 z-40 px-4 hidden">
-    <div class="max-w-[680px] mx-auto">
-      <button
-        id="openOrderModalBtn"
-        type="button"
-        class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-gold-500 via-ambertea-500 to-gold-400 text-obsidian-950 shadow-2xl shadow-gold-500/25 active:scale-[0.99] transition"
-      >
-        <div class="flex items-center gap-3">
-          <span id="trayCountBadge" class="w-7 h-7 rounded-xl bg-obsidian-950 text-gold-400 text-xs font-bold flex items-center justify-center">
-            0
-          </span>
-          <div class="text-left">
-            <p class="text-xs font-bold uppercase tracking-wider leading-none">My Order Shortlist</p>
-            <p id="traySubtotalText" class="text-sm font-extrabold mt-0.5">Est. Total: ₹0</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-1 text-xs font-extrabold">
-          <span>View List</span>
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m9 18 6-6-6-6"/>
-          </svg>
-        </div>
+  <!-- ORDER SHORTLIST BOTTOM BAR -->
+  <div id="shortlistBar" class="fixed bottom-0 left-0 right-0 bg-brandSurface/95 backdrop-blur-md border-t border-brandBorder p-4 hidden z-20 shadow-lg">
+    <div class="max-w-md mx-auto flex items-center justify-between">
+      <div>
+        <p class="text-xs text-brandMuted" id="shortlistCount">0 items selected</p>
+        <p class="font-serif text-lg font-bold text-brandForest" id="shortlistTotal">Total: ₹0</p>
+      </div>
+      <button onclick="openShortlistModal()" class="px-4 py-2 bg-brandForest text-white rounded-xl text-xs font-semibold hover:bg-brandSage transition shadow-sm">
+        View Shortlist
       </button>
     </div>
   </div>
 
-  <!-- ORDER CHECKLIST MODAL -->
-  <div id="orderModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-obsidian-900 border border-gold-500/25 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between pb-3 border-b border-obsidian-800">
-        <div>
-          <h3 class="font-serif text-xl font-bold text-white">Your Table Shortlist</h3>
-          <p class="text-xs text-stone-400">Read this list to your server to place your order</p>
-        </div>
-        <button id="closeOrderModalBtn" type="button" class="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-obsidian-800 transition" aria-label="Close shortlist">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 6 6 18M6 6l12 12"/>
-          </svg>
-        </button>
-      </div>
-
-      <div id="orderItemsList" class="py-3 overflow-y-auto space-y-2.5 flex-grow">
-        <!-- Populated dynamically -->
-      </div>
-
-      <div class="pt-3 border-t border-obsidian-800 space-y-3">
-        <div class="flex items-center justify-between text-sm">
-          <span class="text-stone-400 font-medium">Estimated Subtotal</span>
-          <span id="modalTotalAmount" class="text-lg font-extrabold text-gold-400">₹0</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button id="clearOrderBtn" type="button" class="py-2.5 px-3 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-stone-300 text-xs font-semibold transition">
-            Clear All
-          </button>
-          <button id="copyOrderBtn" type="button" class="py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-bold transition">
-            Copy Order List
-          </button>
-        </div>
+  <!-- QR MODAL -->
+  <div id="qrModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-brandSurface border border-brandBorder rounded-2xl p-6 max-w-xs w-full text-center space-y-4 shadow-xl">
+      <h3 class="font-serif text-xl font-bold text-brandForest">Table QR Standee</h3>
+      <p class="text-xs text-brandMuted">Scan to open Swaraj Cafe menu on Render</p>
+      <div id="qrcode" class="p-3 bg-white rounded-xl inline-block border border-brandBorder shadow-inner"></div>
+      <p class="text-[11px] text-brandSage font-mono break-all" id="currentUrlText"></p>
+      <div class="flex gap-2">
+        <button onclick="downloadQr()" class="flex-1 py-2 bg-brandForest text-white rounded-xl text-xs font-semibold hover:bg-brandSage transition">Download QR</button>
+        <button onclick="closeQrModal()" class="px-3 py-2 border border-brandBorder text-brandForest rounded-xl text-xs">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- SWARAJ CAFE TABLE QR GENERATOR MODAL -->
-  <div id="qrModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-obsidian-900 border border-gold-500/30 w-full max-w-md rounded-3xl p-5 shadow-2xl my-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-obsidian-800">
-        <div>
-          <h3 class="font-serif text-lg font-bold text-white">Swaraj Cafe Table QR</h3>
-          <p class="text-xs text-stone-400">Generate &amp; print standee cards for your tables</p>
-        </div>
-        <button id="closeQrModalBtn" type="button" class="p-2 rounded-xl text-stone-400 hover:text-white hover:bg-obsidian-800 transition" aria-label="Close QR generator">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 6 6 18M6 6l12 12"/>
-          </svg>
-        </button>
+  <!-- SHORTLIST MODAL -->
+  <div id="shortlistModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-brandSurface border border-brandBorder rounded-2xl p-5 max-w-sm w-full space-y-4 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-serif text-lg font-bold text-brandForest">Your Order Shortlist</h3>
+        <button onclick="closeShortlistModal()" class="text-brandMuted text-lg font-bold">&times;</button>
       </div>
-
-      <!-- Inputs -->
-      <div class="mt-4 space-y-3">
-        <div>
-          <label for="qrUrlInput" class="block text-xs font-semibold text-stone-300 mb-1">Live Menu URL (Render / GitHub)</label>
-          <input
-            id="qrUrlInput"
-            type="url"
-            placeholder="https://swaraj-cafe.onrender.com"
-            class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-gold-500 rounded-xl px-3 py-2 text-xs text-stone-100 focus:outline-none"
-          />
-        </div>
-        <div class="flex gap-2">
-          <div class="flex-grow">
-            <label for="tableNumberInput" class="block text-xs font-semibold text-stone-300 mb-1">Table Label (Optional)</label>
-            <input
-              id="tableNumberInput"
-              type="text"
-              placeholder="e.g., Table 01"
-              maxlength="24"
-              class="w-full bg-obsidian-950 border border-obsidian-700 focus:border-gold-500 rounded-xl px-3 py-2 text-xs text-stone-100 focus:outline-none"
-            />
-          </div>
-          <div class="flex items-end">
-            <button
-              id="updateQrBtn"
-              type="button"
-              class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-bold transition h-[34px]"
-            >
-              Update
-            </button>
-          </div>
-        </div>
+      <div id="shortlistItems" class="max-h-60 overflow-y-auto space-y-2 divide-y divide-brandBorder text-xs text-brandForest">
+        <!-- Rendered items -->
       </div>
-
-      <!-- Printable Standee Preview Card -->
-      <div id="printableStandee" class="mt-4 bg-white text-obsidian-950 rounded-2xl p-5 border-2 border-gold-500 text-center shadow-inner">
-        <p class="font-serif text-xl font-bold tracking-tight text-obsidian-950">Swaraj Cafe</p>
-        <p class="text-[10px] uppercase tracking-[0.18em] text-ambertea-600 font-bold mt-0.5">
-          Scan for Digital Menu
-        </p>
-
-        <div class="my-3.5 flex justify-center">
-          <div id="qrcodeBox" class="p-2 bg-white rounded-xl border border-stone-200 inline-block"></div>
-        </div>
-
-        <div id="standeeTableBadge" class="inline-block px-3 py-1 rounded-full bg-obsidian-950 text-gold-400 text-xs font-bold tracking-wide">
-          Table 01
-        </div>
-        <p id="standeeUrlLabel" class="text-[10px] text-stone-500 mt-2 break-all font-mono">
-          https://swaraj-cafe.onrender.com
-        </p>
+      <div class="pt-2 border-t border-brandBorder flex justify-between items-center">
+        <span class="font-serif font-bold text-brandForest">Total Amount:</span>
+        <span id="modalTotal" class="font-serif font-bold text-brandAmber text-base">₹0</span>
       </div>
-
-      <!-- Action Buttons -->
-      <div class="mt-4 grid grid-cols-2 gap-2.5">
-        <button
-          id="downloadQrBtn"
-          type="button"
-          class="py-2.5 px-3 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-gold-500/30 text-gold-400 text-xs font-bold transition"
-        >
-          Download QR PNG
-        </button>
-        <button
-          id="printCardBtn"
-          type="button"
-          class="py-2.5 px-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-bold transition"
-        >
-          Print Table Card
-        </button>
-      </div>
+      <p class="text-[11px] text-brandMuted italic text-center">Show this shortlist to the cafe server to place your order.</p>
     </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-obsidian-850 border border-gold-500/40 text-gold-300 text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
-    Copied to clipboard!
   </div>
 
   <script>
-    // =========================================================================
-    // 1. SWARAJ CAFE MENU DATA (7 Categories, 45 Pure Veg Items)
-    // =========================================================================
-    const CATEGORIES = [
-      { id: 'all', label: 'All' },
-      { id: 'signature-chai', label: 'Signature Chai' },
-      { id: 'maska-bites', label: 'Maska & Desi Bites' },
-      { id: 'cold-brews', label: 'Cold Brews' },
-      { id: 'hot-coffee', label: 'Hot Coffee' },
-      { id: 'maggi-snacks', label: 'Maggi & Snacks' },
-      { id: 'sandwiches', label: 'Sandwiches' },
-      { id: 'thick-shakes', label: 'Thick Shakes' }
-    ];
-
-    const CATEGORY_TITLES = {
-      'signature-chai': 'Signature Chai',
-      'maska-bites': 'Maska & Desi Bites',
-      'cold-brews': 'Cold Brews & Iced Teas',
-      'hot-coffee': 'Hot Coffee & Chocolates',
-      'maggi-snacks': 'Maggi & Quick Snacks',
-      'sandwiches': 'Sandwiches & Wraps',
-      'thick-shakes': 'Thick Shakes'
-    };
-
-    const MENU_ITEMS = [
-      // 1. Signature Chai
-      { id: 'sc-1', category: 'signature-chai', name: 'Kulhad Chai', price: 40, badge: 'Bestseller', desc: 'Earthy, aromatic chai slow-brewed and served steaming hot in a traditional clay kulhad.' },
-      { id: 'sc-2', category: 'signature-chai', name: 'Adrak Elaichi Chai', price: 35, badge: 'Bestseller', desc: 'Freshly crushed ginger and green cardamom simmered with rich Assam tea leaves.' },
-      { id: 'sc-3', category: 'signature-chai', name: 'Pudina Chai', price: 35, desc: 'Refreshing Indian chai infused with hand-picked garden mint leaves.' },
-      { id: 'sc-4', category: 'signature-chai', name: 'Masala Chai', price: 40, desc: 'Robust house-blend spice mix brewed to perfection for a warm, invigorating cup.' },
-      { id: 'sc-5', category: 'signature-chai', name: 'Rajwadi Chai', price: 50, badge: "Chef's Special", desc: 'Royal thick-milk chai enriched with saffron strands, cardamom, and nutmeg.' },
-      { id: 'sc-6', category: 'signature-chai', name: 'Sugar Free Chai', price: 40, desc: 'All the authentic taste of our signature brewed chai without added sugar.' },
-      { id: 'sc-7', category: 'signature-chai', name: 'Desi Ukala', price: 45, desc: 'Traditional Gujarati herbal spiced milk decoction—soothing and immunity boosting.' },
-      { id: 'sc-8', category: 'signature-chai', name: 'Lemon Grass Tea', price: 45, desc: 'Fragrant citrusy lemongrass steeped with light tea for a calming finish.' },
-      { id: 'sc-9', category: 'signature-chai', name: 'Kashmiri Kahwa', price: 70, desc: 'Delicate green tea infused with saffron, cinnamon, cardamom, and slivered almonds.' },
-
-      // 2. Maska & Desi Bites
-      { id: 'mb-1', category: 'maska-bites', name: 'Classic Bun Maska', price: 45, badge: 'Bestseller', desc: 'Pillow-soft bakery bun generously layered with creamy salted butter—best dipped in chai.' },
-      { id: 'mb-2', category: 'maska-bites', name: 'Jam Bun Maska', price: 55, desc: 'Soft toasted bun with rich butter and sweet mixed-fruit jam.' },
-      { id: 'mb-3', category: 'maska-bites', name: 'Chocolate Bun Maska', price: 65, desc: 'Warm buttered bun drizzled with luscious melted chocolate spread.' },
-      { id: 'mb-4', category: 'maska-bites', name: 'Cheese Chilli Toast', price: 110, desc: 'Crisp golden toast topped with gooey melted cheese, green chillies, and herbs.' },
-      { id: 'mb-5', category: 'maska-bites', name: 'Methi Thepla with Curd & Pickle', price: 70, badge: 'Bestseller', desc: 'Homestyle spiced fenugreek flatbreads served fresh with cool curd and tangy pickle.' },
-      { id: 'mb-6', category: 'maska-bites', name: 'Handvo', price: 90, desc: 'Savory Gujarati lentil and vegetable cake with a crisp sesame-mustard tempering.' },
-      { id: 'mb-7', category: 'maska-bites', name: 'Butter Khakhra', price: 50, desc: 'Crisp roasted whole-wheat khakhra brushed with aromatic butter and mild spices.' },
-      { id: 'mb-8', category: 'maska-bites', name: 'Puff (Veg / Cheese / Schezwan)', price: 45, priceDisplay: '₹45 / ₹65', desc: 'Flaky golden baked puff pastry filled with spiced veg, melted cheese, or fiery Schezwan.' },
-
-      // 3. Cold Brews & Iced Teas
-      { id: 'cb-1', category: 'cold-brews', name: 'Classic Cold Coffee', price: 120, badge: 'Bestseller', desc: 'Chilled, frothy espresso blended smooth with milk and a light cocoa dusting.' },
-      { id: 'cb-2', category: 'cold-brews', name: 'Hazelnut Cold Coffee', price: 145, desc: 'Velvety cold coffee infused with roasted hazelnut notes for a nutty finish.' },
-      { id: 'cb-3', category: 'cold-brews', name: 'Mocha Cold Coffee', price: 140, desc: 'Rich dark chocolate meets bold cold-blended espresso over ice.' },
-      { id: 'cb-4', category: 'cold-brews', name: 'Lemon Iced Tea', price: 90, desc: 'Crisp brewed black tea shaken with zesty fresh lemon and ice.' },
-      { id: 'cb-5', category: 'cold-brews', name: 'Peach Iced Tea', price: 100, desc: 'Chilled tea delicately sweetened with juicy orchard peach flavor.' },
-      { id: 'cb-6', category: 'cold-brews', name: 'Mint Mojito', price: 110, desc: 'Sparkling cooler muddled with fresh mint leaves, lime wedges, and crushed ice.' },
-
-      // 4. Hot Coffee & Chocolates
-      { id: 'hc-1', category: 'hot-coffee', name: 'Classic Cappuccino', price: 100, desc: 'Rich espresso balanced with steamed milk and a thick layer of microfoam.' },
-      { id: 'hc-2', category: 'hot-coffee', name: 'Cafe Latte', price: 110, desc: 'Smooth espresso poured into silky steamed milk for a mild, creamy cup.' },
-      { id: 'hc-3', category: 'hot-coffee', name: 'Espresso Shot', price: 80, desc: 'Pure, intense single-origin espresso with a rich golden crema.' },
-      { id: 'hc-4', category: 'hot-coffee', name: 'Hot Chocolate', price: 120, badge: 'Bestseller', desc: 'Indulgent, velvety melted cocoa whisked into hot milk for ultimate comfort.' },
-      { id: 'hc-5', category: 'hot-coffee', name: 'Bournvita Hot', price: 75, desc: 'Nostalgic malted chocolate milk served piping hot and frothy.' },
-
-      // 5. Maggi & Quick Snacks
-      { id: 'ms-1', category: 'maggi-snacks', name: 'Classic Veg Maggi', price: 70, badge: 'Bestseller', desc: 'Everyone’s favorite masala noodles cooked with crunchy garden veggies.' },
-      { id: 'ms-2', category: 'maggi-snacks', name: 'Double Cheese Maggi', price: 105, desc: 'Steaming masala Maggi generously loaded with double melted cheese.' },
-      { id: 'ms-3', category: 'maggi-snacks', name: 'Tadka Masala Maggi', price: 85, desc: 'Desi-style noodles elevated with a sizzling butter, garlic, and spice tadka.' },
-      { id: 'ms-4', category: 'maggi-snacks', name: 'Salted French Fries', price: 90, desc: 'Golden, crispy potato fries lightly tossed in sea salt.' },
-      { id: 'ms-5', category: 'maggi-snacks', name: 'Peri Peri French Fries', price: 110, badge: 'Bestseller', desc: 'Crispy fries dusted with our tangy, smoky, and spicy peri peri seasoning.' },
-      { id: 'ms-6', category: 'maggi-snacks', name: 'Cheesy Loaded Fries', price: 140, desc: 'Crunchy fries smothered in warm liquid cheese sauce and herbs.' },
-      { id: 'ms-7', category: 'maggi-snacks', name: 'Cheese Garlic Bread', price: 120, desc: 'Toasted herb-garlic bread slices topped with bubbling mozzarella.' },
-
-      // 6. Sandwiches & Wraps
-      { id: 'sw-1', category: 'sandwiches', name: 'Veg Cheese Grill Sandwich', price: 130, badge: 'Bestseller', desc: 'Crisp grilled sandwich packed with fresh veggies, green chutney, and melted cheese.' },
-      { id: 'sw-2', category: 'sandwiches', name: 'Bombay Masala Sandwich', price: 110, desc: 'Spiced potato masala, cucumber, tomato, and tangy chutney grilled golden.' },
-      { id: 'sw-3', category: 'sandwiches', name: 'Corn Spinach Cheese Sandwich', price: 140, desc: 'Creamy sweet corn and tender spinach folded into rich melted cheese.' },
-      { id: 'sw-4', category: 'sandwiches', name: 'Tandoori Paneer Grill Sandwich', price: 155, desc: 'Smoky tandoori-marinated paneer cubes grilled with bell peppers and spiced mayo.' },
-      { id: 'sw-5', category: 'sandwiches', name: 'Chocolate Grill Sandwich', price: 110, desc: 'Crisp butter-toasted bread filled with warm, gooey melted chocolate.' },
-      { id: 'sw-6', category: 'sandwiches', name: 'Veg Cheese Frankie / Wrap', price: 120, desc: 'Soft tortilla wrap stuffed with spiced veggie patty, tangy sauces, and cheese.' },
-
-      // 7. Thick Shakes
-      { id: 'ts-1', category: 'thick-shakes', name: 'Oreo Crumble Shake', price: 150, badge: 'Bestseller', desc: 'Creamy vanilla ice cream blended thick with crushed Oreo cookies.' },
-      { id: 'ts-2', category: 'thick-shakes', name: 'KitKat Thick Shake', price: 155, desc: 'Rich chocolaty shake packed with crunchy KitKat wafer pieces.' },
-      { id: 'ts-3', category: 'thick-shakes', name: 'Belgian Dark Chocolate Shake', price: 165, desc: 'Decadent, extra-thick shake crafted with intense dark Belgian cocoa.' },
-      { id: 'ts-4', category: 'thick-shakes', name: 'Strawberry Cream Shake', price: 140, desc: 'Lush, fruity strawberry shake blended with rich chilled cream.' }
-    ];
-
-    // =========================================================================
-    // 2. APPLICATION STATE
-    // =========================================================================
-    let activeCategory = 'all';
-    let searchQuery = '';
-    let bestsellersOnly = false;
-    const cart = {}; // { itemId: quantity }
-
-    // DOM References
-    const categoryPillsEl = document.getElementById('categoryPills');
-    const menuContainerEl = document.getElementById('menuContainer');
-    const emptyStateEl = document.getElementById('emptyState');
-    const searchInputEl = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const bestsellerToggleBtn = document.getElementById('bestsellerToggle');
-    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
-
-    // Order Tray & Modal DOM
-    const orderTrayEl = document.getElementById('orderTray');
-    const trayCountBadgeEl = document.getElementById('trayCountBadge');
-    const traySubtotalTextEl = document.getElementById('traySubtotalText');
-    const openOrderModalBtn = document.getElementById('openOrderModalBtn');
-    const orderModalEl = document.getElementById('orderModal');
-    const closeOrderModalBtn = document.getElementById('closeOrderModalBtn');
-    const orderItemsListEl = document.getElementById('orderItemsList');
-    const modalTotalAmountEl = document.getElementById('modalTotalAmount');
-    const clearOrderBtn = document.getElementById('clearOrderBtn');
-    const copyOrderBtn = document.getElementById('copyOrderBtn');
-
-    // QR Modal DOM
-    const openQrBtn = document.getElementById('openQrBtn');
-    const qrModalEl = document.getElementById('qrModal');
-    const closeQrModalBtn = document.getElementById('closeQrModalBtn');
-    const qrUrlInputEl = document.getElementById('qrUrlInput');
-    const tableNumberInputEl = document.getElementById('tableNumberInput');
-    const updateQrBtn = document.getElementById('updateQrBtn');
-    const qrcodeBoxEl = document.getElementById('qrcodeBox');
-    const standeeTableBadgeEl = document.getElementById('standeeTableBadge');
-    const standeeUrlLabelEl = document.getElementById('standeeUrlLabel');
-    const downloadQrBtn = document.getElementById('downloadQrBtn');
-    const printCardBtn = document.getElementById('printCardBtn');
-    const toastEl = document.getElementById('toast');
-
-    // =========================================================================
-    // 3. HELPER: TOAST NOTIFICATION
-    // =========================================================================
-    let toastTimer = null;
-    function showToast(message) {
-      toastEl.textContent = message;
-      toastEl.classList.remove('opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toastEl.classList.add('opacity-0');
-      }, 2200);
-    }
-
-    // =========================================================================
-    // 4. RENDER CATEGORY PILLS
-    // =========================================================================
-    function renderCategoryPills() {
-      categoryPillsEl.innerHTML = CATEGORIES.map(cat => {
-        const isActive = cat.id === activeCategory;
-        const classes = isActive
-          ? 'bg-gradient-to-r from-gold-500 to-ambertea-500 text-obsidian-950 font-bold border-gold-400 shadow-md shadow-gold-500/20'
-          : 'bg-obsidian-900 text-stone-300 border-obsidian-700 hover:border-gold-500/40 hover:text-white font-medium';
-
-        return `
-          <button
-            type="button"
-            onclick="selectCategory('${cat.id}')"
-            class="px-3.5 py-1.5 rounded-full border text-xs whitespace-nowrap transition active:scale-95 ${classes}"
-          >
-            ${cat.label}
-          </button>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // 5. RENDER MENU SECTIONS & ITEMS
-    // =========================================================================
-    function renderMenu() {
-      const q = searchQuery.toLowerCase();
-      const filtered = MENU_ITEMS.filter(item => {
-        const matchCat = activeCategory === 'all' || item.category === activeCategory;
-        const matchSearch = !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
-        const matchBest = !bestsellersOnly || item.badge === 'Bestseller';
-        return matchCat && matchSearch && matchBest;
-      });
-
-      if (filtered.length === 0) {
-        menuContainerEl.innerHTML = '';
-        emptyStateEl.classList.remove('hidden');
-        return;
+    const menuData = [
+      {
+        category: "Signature Chai",
+        items: [
+          { id: 1, name: "Kulhad Masala Chai", price: 30, desc: "Fresh ginger, cardamom & clove brewed in traditional clay kulhad.", bestseller: true },
+          { id: 2, name: "Pudina Ginger Chai", price: 35, desc: "Refreshing mint leaves with crushed ginger root.", bestseller: false },
+          { id: 3, name: "Ukala (Healthy Herbal Tea)", price: 40, desc: "Jaggery, black pepper, tulsi & immunity spices.", bestseller: true },
+          { id: 4, name: "Elaichi Special Chai", price: 35, desc: "Aromatic green cardamom infused milk tea.", bestseller: false },
+          { id: 5, name: "Lemongrass Tea", price: 35, desc: "Zesty fresh lemongrass tea with black tea leaves.", bestseller: false },
+          { id: 6, name: "Swaraj Royal Dum Chai", price: 45, desc: "Slow slow-cooked rich saffron tea.", bestseller: true }
+        ]
+      },
+      {
+        category: "Maska & Desi Bites",
+        items: [
+          { id: 7, name: "Classic Bun Maska", price: 40, desc: "Soft warm bun with loaded fresh Amul butter.", bestseller: true },
+          { id: 8, name: "Bun Jam Maska", price: 50, desc: "Butter bun layered with mixed fruit jam.", bestseller: false },
+          { id: 9, name: "Cheese Bun Maska", price: 65, desc: "Warm bun filled with processed cheddar & butter.", bestseller: false },
+          { id: 10, name: "Garlic Toast (4 Pcs)", price: 70, desc: "Crispy toasted bread with garlic butter herb crust.", bestseller: false },
+          { id: 11, name: "Cheese Garlic Toast", price: 95, desc: "Melted mozzarella & garlic butter on crisp loaf slices.", bestseller: true },
+          { id: 12, name: "Desi Handvo Slice", price: 60, desc: "Tempered lentils cake with sesame & mustard seeds.", bestseller: false }
+        ]
+      },
+      {
+        category: "Cold Brews & Iced Teas",
+        items: [
+          { id: 13, name: "Classic Cold Coffee", price: 90, desc: "Thick creamy chilled coffee topped with cocoa powder.", bestseller: true },
+          { id: 14, name: "Cold Coffee with Ice Cream", price: 120, desc: "Classic cold brew topped with a rich vanilla scoop.", bestseller: true },
+          { id: 15, name: "Hazelnut Cold Coffee", price: 130, desc: "Smooth coffee infused with hazelnut syrup.", bestseller: false },
+          { id: 16, name: "Peach Iced Tea", price: 85, desc: "Chilled black tea flavored with sweet peach pulp.", bestseller: false },
+          { id: 17, name: "Lemon Mint Iced Tea", price: 80, desc: "Zesty lemon iced tea brewed with fresh mint.", bestseller: false }
+        ]
+      },
+      {
+        category: "Hot Coffee & Chocolates",
+        items: [
+          { id: 18, name: "Classic Cappuccino", price: 70, desc: "Rich espresso topped with velvety steamed milk foam.", bestseller: false },
+          { id: 19, name: "Strong Filter Coffee", price: 60, desc: "South Indian style chicory-blended frothy hot coffee.", bestseller: true },
+          { id: 20, name: "Hot Chocolate", price: 110, desc: "Thick warm dark chocolate with a pinch of cinnamon.", bestseller: true }
+        ]
+      },
+      {
+        category: "Maggi & Quick Snacks",
+        items: [
+          { id: 21, name: "Classic Masala Maggi", price: 60, desc: "Original 2-minute noodles cooked with extra herbs.", bestseller: true },
+          { id: 22, name: "Veg Cheese Maggi", price: 90, desc: "Loaded with sweet corn, capsicum & grated cheese.", bestseller: true },
+          { id: 23, name: "Peri Peri Fries", price: 95, desc: "Crispy french fries tossed in spicy peri peri seasoning.", bestseller: false },
+          { id: 24, name: "Cheese Loaded Fries", price: 120, desc: "Golden fries smothered with warm liquid cheese sauce.", bestseller: false }
+        ]
+      },
+      {
+        category: "Sandwiches & Wraps",
+        items: [
+          { id: 25, name: "Veg Cheese Grilled Sandwich", price: 110, desc: "Triple layer bread filled with potato, veggies & cheese.", bestseller: true },
+          { id: 26, name: "Paneer Tikka Sandwich", price: 130, desc: "Marinated paneer cubes grilled with mint chutney.", bestseller: true },
+          { id: 27, name: "Corn & Cheese Wrap", price: 120, desc: "Tortilla wrapped with sweet corn, mayo & herbs.", bestseller: false }
+        ]
+      },
+      {
+        category: "Thick Shakes",
+        items: [
+          { id: 28, name: "Oreo Mudslide Shake", price: 130, desc: "Blended cookies & cream topped with Oreo crumbs.", bestseller: true },
+          { id: 29, name: "KitKat Crunch Shake", price: 140, desc: "Rich chocolate shake blended with crisp KitKat fingers.", bestseller: false },
+          { id: 30, name: "Mango Thickshake", price: 120, desc: "Alphonso mango pulp blended with thick vanilla cream.", bestseller: false }
+        ]
       }
+    ];
 
-      emptyStateEl.classList.add('hidden');
+    let currentCategory = "All";
+    let showBestsellersOnly = false;
+    let shortlist = {};
 
-      const catsToShow = activeCategory === 'all'
-        ? CATEGORIES.filter(c => c.id !== 'all')
-        : CATEGORIES.filter(c => c.id === activeCategory);
+    function initMenu() {
+      renderCategoryPills();
+      renderMenu();
+      setupQr();
+    }
+
+    function renderCategoryPills() {
+      const pillsContainer = document.getElementById('categoryPills');
+      const categories = ["All", ...menuData.map(c => c.category)];
+      
+      pillsContainer.innerHTML = categories.map(cat => `
+        <button onclick="selectCategory('${cat}')" 
+          class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${currentCategory === cat ? 'bg-brandForest text-white border-brandForest' : 'bg-brandSurface text-brandForest border-brandBorder hover:border-brandSage'}">
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      currentCategory = cat;
+      renderCategoryPills();
+      renderMenu();
+    }
+
+    function toggleBestseller() {
+      showBestsellersOnly = !showBestsellersOnly;
+      const btn = document.getElementById('bestsellerToggle');
+      if (showBestsellersOnly) {
+        btn.classList.add('bg-brandAmber', 'text-white', 'border-brandAmber');
+        btn.classList.remove('bg-brandSurface', 'text-brandMuted');
+      } else {
+        btn.classList.remove('bg-brandAmber', 'text-white', 'border-brandAmber');
+        btn.classList.add('bg-brandSurface', 'text-brandMuted');
+      }
+      renderMenu();
+    }
+
+    function filterMenu() {
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menuContainer');
+      const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
 
       let html = '';
-      catsToShow.forEach(cat => {
-        const items = filtered.filter(i => i.category === cat.id);
-        if (items.length === 0) return;
+
+      menuData.forEach(catGroup => {
+        if (currentCategory !== "All" && currentCategory !== catGroup.category) return;
+
+        const filteredItems = catGroup.items.filter(item => {
+          const matchesSearch = item.name.toLowerCase().includes(searchVal) || item.desc.toLowerCase().includes(searchVal);
+          const matchesBestseller = !showBestsellersOnly || item.bestseller;
+          return matchesSearch && matchesBestseller;
+        });
+
+        if (filteredItems.length === 0) return;
 
         html += `
           <section class="space-y-3">
-            <div class="flex items-center justify-between border-b border-gold-500/15 pb-2">
-              <h2 class="font-serif text-lg sm:text-xl font-bold text-gold-300 tracking-wide">
-                ${CATEGORY_TITLES[cat.id]}
-              </h2>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-obsidian-850 text-stone-400 border border-obsidian-700">
-                ${items.length} ${items.length === 1 ? 'item' : 'items'}
-              </span>
-            </div>
-
-            <div class="grid grid-cols-1 gap-3">
-              ${items.map(renderItemCard).join('')}
+            <h2 class="font-serif text-lg font-bold text-brandForest border-b border-brandBorder pb-1.5 flex items-center justify-between">
+              <span>${catGroup.category}</span>
+              <span class="text-xs font-sans font-normal text-brandMuted">${filteredItems.length} items</span>
+            </h2>
+            <div class="grid gap-3">
+              ${filteredItems.map(item => renderItemCard(item)).join('')}
             </div>
           </section>
         `;
       });
 
-      menuContainerEl.innerHTML = html;
+      if (!html) {
+        html = `
+          <div class="text-center py-12 text-brandMuted space-y-2">
+            <p class="text-2xl">☕</p>
+            <p class="text-sm font-medium">No menu items found</p>
+            <p class="text-xs text-brandMuted">Try searching for another item or clear filters.</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
     }
 
     function renderItemCard(item) {
-      const qty = cart[item.id] || 0;
-      const priceText = item.priceDisplay || `₹${item.price}`;
-
-      const badgeHtml = item.badge
-        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide bg-gold-500/15 text-gold-400 border border-gold-500/30">
-             ★ ${item.badge}
-           </span>`
-        : '';
-
-      const actionHtml = qty === 0
-        ? `<button
-             type="button"
-             onclick="updateCart('${item.id}', 1)"
-             class="px-3.5 py-1.5 rounded-xl bg-obsidian-850 hover:bg-gold-500 hover:text-obsidian-950 border border-gold-500/35 text-gold-400 text-xs font-bold transition active:scale-95"
-           >
-             + Add
-           </button>`
-        : `<div class="inline-flex items-center rounded-xl bg-gold-500 text-obsidian-950 font-bold text-xs overflow-hidden shadow-md">
-             <button type="button" onclick="updateCart('${item.id}', -1)" class="px-2.5 py-1.5 hover:bg-gold-400 transition" aria-label="Decrease quantity">&minus;</button>
-             <span class="px-2 min-w-[24px] text-center">${qty}</span>
-             <button type="button" onclick="updateCart('${item.id}', 1)" class="px-2.5 py-1.5 hover:bg-gold-400 transition" aria-label="Increase quantity">+</button>
-           </div>`;
-
+      const qty = shortlist[item.id] || 0;
       return `
-        <article class="menu-card rounded-2xl p-4 flex items-start justify-between gap-4">
-          <div class="min-w-0 flex-grow">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="veg-mark" title="100% Pure Vegetarian"></span>
-              <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${item.name}</h3>
-              ${badgeHtml}
+        <div class="bg-brandCard border border-brandBorder rounded-xl p-3.5 shadow-sm hover:shadow-md transition flex justify-between gap-3">
+          <div class="space-y-1 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="veg-icon" title="Pure Veg"></span>
+              <h3 class="font-semibold text-sm text-brandForest">${item.name}</h3>
+              ${item.bestseller ? '<span class="text-[9px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded">MUST TRY</span>' : ''}
             </div>
-            <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">${item.desc}</p>
+            <p class="text-xs text-brandMuted leading-relaxed">${item.desc}</p>
+            <p class="font-serif font-bold text-sm text-brandAmber pt-1">₹${item.price}</p>
           </div>
 
-          <div class="shrink-0 flex flex-col items-end justify-between gap-2.5 self-stretch">
-            <span class="text-sm sm:text-base font-extrabold text-gold-400 whitespace-nowrap">${priceText}</span>
-            ${actionHtml}
-          </div>
-        </article>
-      `;
-    }
-
-    // =========================================================================
-    // 6. CART / ORDER SHORTLIST LOGIC
-    // =========================================================================
-    function updateCart(itemId, delta) {
-      const next = (cart[itemId] || 0) + delta;
-      if (next <= 0) {
-        delete cart[itemId];
-      } else {
-        cart[itemId] = next;
-      }
-      renderMenu();
-      updateOrderTray();
-      if (!orderModalEl.classList.contains('hidden')) {
-        renderOrderModalList();
-      }
-    }
-
-    function getCartSummary() {
-      let count = 0;
-      let total = 0;
-      const entries = [];
-
-      Object.keys(cart).forEach(id => {
-        const item = MENU_ITEMS.find(m => m.id === id);
-        if (item) {
-          const qty = cart[id];
-          count += qty;
-          total += item.price * qty;
-          entries.push({ item, qty });
-        }
-      });
-      return { count, total, entries };
-    }
-
-    function updateOrderTray() {
-      const { count, total } = getCartSummary();
-      if (count > 0) {
-        trayCountBadgeEl.textContent = count;
-        traySubtotalTextEl.textContent = `Est. Total: ₹${total}`;
-        orderTrayEl.classList.remove('hidden');
-      } else {
-        orderTrayEl.classList.add('hidden');
-      }
-    }
-
-    function renderOrderModalList() {
-      const { count, total, entries } = getCartSummary();
-      modalTotalAmountEl.textContent = `₹${total}`;
-
-      if (count === 0) {
-        orderItemsListEl.innerHTML = `<p class="text-center text-xs text-stone-400 py-8">Your shortlist is empty.</p>`;
-        return;
-      }
-
-      orderItemsListEl.innerHTML = entries.map(({ item, qty }) => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-obsidian-850 border border-obsidian-700/70">
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="veg-mark"></span>
-              <p class="text-sm font-semibold text-white truncate">${item.name}</p>
-            </div>
-            <p class="text-xs text-stone-400 mt-0.5">₹${item.price} &times; ${qty} = <span class="text-gold-400 font-bold">₹${item.price * qty}</span></p>
-          </div>
-          <div class="inline-flex items-center rounded-lg bg-obsidian-950 border border-gold-500/30 text-gold-400 text-xs font-bold shrink-0">
-            <button type="button" onclick="updateCart('${item.id}', -1)" class="px-2.5 py-1 hover:bg-obsidian-800">&minus;</button>
-            <span class="px-2 text-white">${qty}</span>
-            <button type="button" onclick="updateCart('${item.id}', 1)" class="px-2.5 py-1 hover:bg-obsidian-800">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // =========================================================================
-    // 7. FILTER & SEARCH HANDLERS
-    // =========================================================================
-    function selectCategory(catId) {
-      activeCategory = catId;
-      renderCategoryPills();
-      renderMenu();
-    }
-
-    searchInputEl.addEventListener('input', (e) => {
-      searchQuery = e.target.value.trim();
-      clearSearchBtn.classList.toggle('hidden', searchQuery.length === 0);
-      renderMenu();
-    });
-
-    clearSearchBtn.addEventListener('click', () => {
-      searchInputEl.value = '';
-      searchQuery = '';
-      clearSearchBtn.classList.add('hidden');
-      renderMenu();
-    });
-
-    bestsellerToggleBtn.addEventListener('click', () => {
-      bestsellersOnly = !bestsellersOnly;
-      if (bestsellersOnly) {
-        bestsellerToggleBtn.classList.add('bg-gold-500/20', 'border-gold-500', 'text-gold-300');
-        bestsellerToggleBtn.classList.remove('bg-obsidian-900', 'border-obsidian-700', 'text-stone-300');
-      } else {
-        bestsellerToggleBtn.classList.remove('bg-gold-500/20', 'border-gold-500', 'text-gold-300');
-        bestsellerToggleBtn.classList.add('bg-obsidian-900', 'border-obsidian-700', 'text-stone-300');
-      }
-      renderMenu();
-    });
-
-    resetFiltersBtn.addEventListener('click', () => {
-      activeCategory = 'all';
-      searchQuery = '';
-      bestsellersOnly = false;
-      searchInputEl.value = '';
-      clearSearchBtn.classList.add('hidden');
-      bestsellerToggleBtn.classList.remove('bg-gold-500/20', 'border-gold-500', 'text-gold-300');
-      bestsellerToggleBtn.classList.add('bg-obsidian-900', 'border-obsidian-700', 'text-stone-300');
-      renderCategoryPills();
-      renderMenu();
-    });
-
-    // Order Modal Events
-    openOrderModalBtn.addEventListener('click', () => {
-      renderOrderModalList();
-      orderModalEl.classList.remove('hidden');
-    });
-
-    closeOrderModalBtn.addEventListener('click', () => {
-      orderModalEl.classList.add('hidden');
-    });
-
-    orderModalEl.addEventListener('click', (e) => {
-      if (e.target === orderModalEl) orderModalEl.classList.add('hidden');
-    });
-
-    clearOrderBtn.addEventListener('click', () => {
-      Object.keys(cart).forEach(k => delete cart[k]);
-      renderMenu();
-      updateOrderTray();
-      orderModalEl.classList.add('hidden');
-      showToast('Shortlist cleared');
-    });
-
-    copyOrderBtn.addEventListener('click', () => {
-      const { entries, total } = getCartSummary();
-      if (entries.length === 0) return;
-      const lines = ['Swaraj Cafe — Order Shortlist:'];
-      entries.forEach(({ item, qty }) => {
-        lines.push(`• ${item.name} x${qty} (₹${item.price * qty})`);
-      });
-      lines.push(`Estimated Total: ₹${total}`);
-      const text = lines.join('\n');
-
-      // Reliable iFrame-compatible copy using textarea + execCommand
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Order list copied!');
-      } catch (err) {
-        showToast('Could not copy automatically');
-      }
-      document.body.removeChild(ta);
-    });
-
-    // =========================================================================
-    // 8. SWARAJ CAFE TABLE QR GENERATOR
-    // =========================================================================
-    function generateTableQR() {
-      const urlVal = (qrUrlInputEl.value || '').trim() || 'https://swaraj-cafe.onrender.com';
-      const tableVal = (tableNumberInputEl.value || '').trim();
-
-      standeeUrlLabelEl.textContent = urlVal;
-      if (tableVal) {
-        standeeTableBadgeEl.textContent = tableVal;
-        standeeTableBadgeEl.classList.remove('hidden');
-      } else {
-        standeeTableBadgeEl.classList.add('hidden');
-      }
-
-      qrcodeBoxEl.innerHTML = '';
-      try {
-        new QRCode(qrcodeBoxEl, {
-          text: urlVal,
-          width: 176,
-          height: 176,
-          colorDark: '#0d0d10',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.H
-        });
-      } catch (err) {
-        qrcodeBoxEl.innerHTML = '<p class="text-xs text-red-600 p-4">Unable to generate QR</p>';
-      }
-    }
-
-    openQrBtn.addEventListener('click', () => {
-      if (!qrUrlInputEl.value) {
-        const isLiveWeb = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-        qrUrlInputEl.value = isLiveWeb && !window.location.href.includes('srcdoc')
-          ? window.location.href
-          : 'https://swaraj-cafe.onrender.com';
-      }
-      if (!tableNumberInputEl.value) {
-        tableNumberInputEl.value = 'Table 01';
-      }
-      generateTableQR();
-      qrModalEl.classList.remove('hidden');
-    });
-
-    closeQrModalBtn.addEventListener('click', () => {
-      qrModalEl.classList.add('hidden');
-    });
-
-    qrModalEl.addEventListener('click', (e) => {
-      if (e.target === qrModalEl) qrModalEl.classList.add('hidden');
-    });
-
-    updateQrBtn.addEventListener('click', generateTableQR);
-    tableNumberInputEl.addEventListener('input', generateTableQR);
-
-    downloadQrBtn.addEventListener('click', () => {
-      const canvas = qrcodeBoxEl.querySelector('canvas');
-      const img = qrcodeBoxEl.querySelector('img');
-      let dataUrl = '';
-
-      if (canvas) {
-        dataUrl = canvas.toDataURL('image/png');
-      } else if (img && img.src) {
-        dataUrl = img.src;
-      }
-
-      if (!dataUrl) {
-        showToast('Generate QR first');
-        return;
-      }
-
-      const link = document.createElement('a');
-      const safeTable = (tableNumberInputEl.value || 'menu').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      link.download = `swaraj-cafe-${safeTable}-qr.png`;
-      link.href = dataUrl;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast('QR PNG downloaded!');
-    });
-
-    printCardBtn.addEventListener('click', () => {
-      window.print();
-    });
-
-    // =========================================================================
-    // 9. INITIALIZE APP
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      renderCategoryPills();
-      renderMenu();
-    });
-  </script>
-</body>
-</html>
+          <div class="flex flex-col items-end justify-between">
+            ${qty === 0 ? `
+              <button onclick="updateQty(${item.id}, 1)" class="px-3 py-1 bg-brandSageLight text-brandForest border
