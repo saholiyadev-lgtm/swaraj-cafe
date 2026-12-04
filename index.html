@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Swaraj Cafe – Digital Menu</title>
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <!-- QRCode.js CDN for Table QR Generator -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
@@ -37,7 +37,7 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
     body {
@@ -55,7 +55,8 @@
       align-items: center;
       justify-content: center;
       border-radius: 2px;
-      background: white;
+      background: #ffffff;
+      flex-shrink: 0;
     }
     .veg-icon::after {
       content: '';
@@ -82,7 +83,7 @@
           </p>
         </div>
       </div>
-      <button onclick="openQrModal()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-brandSageLight text-brandForest border border-brandSage/30 hover:bg-brandSage hover:text-white transition flex items-center gap-1">
+      <button type="button" onclick="openQrModal()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-brandSageLight text-brandForest border border-brandSage/30 hover:bg-brandSage hover:text-white transition flex items-center gap-1">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
         Table QR
       </button>
@@ -104,7 +105,7 @@
   <!-- SEARCH BAR & BESTSELLER TOGGLE -->
   <section class="max-w-md mx-auto px-4 mt-4 space-y-3">
     <div class="relative">
-      <input type="text" id="searchInput" oninput="filterMenu()" placeholder="Search chai, maska, maggi, coffee..." 
+      <input type="text" id="searchInput" oninput="filterMenu()" placeholder="Search chai, maska, maggi, coffee..."
         class="w-full pl-10 pr-4 py-2.5 bg-brandSurface border border-brandBorder rounded-xl text-sm text-brandForest placeholder-brandMuted focus:outline-none focus:border-brandSage shadow-sm">
       <svg class="w-4 h-4 absolute left-3.5 top-3 text-brandMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
     </div>
@@ -114,7 +115,7 @@
         <span class="veg-icon"></span>
         <span class="text-brandForest font-medium">100% Pure Veg</span>
       </div>
-      <button id="bestsellerToggle" onclick="toggleBestseller()" class="px-3 py-1 rounded-full border border-brandBorder bg-brandSurface text-brandMuted hover:text-brandForest transition font-medium">
+      <button type="button" id="bestsellerToggle" onclick="toggleBestseller()" class="px-3 py-1 rounded-full border border-brandBorder bg-brandSurface text-brandMuted hover:text-brandForest transition font-medium">
         ⭐ Bestsellers Only
       </button>
     </div>
@@ -122,15 +123,11 @@
 
   <!-- CATEGORY SCROLL PILLS -->
   <section class="max-w-md mx-auto px-4 mt-4">
-    <div id="categoryPills" class="flex space-x-2 overflow-x-auto no-scrollbar pb-1">
-      <!-- Generated Dynamically -->
-    </div>
+    <div id="categoryPills" class="flex space-x-2 overflow-x-auto no-scrollbar pb-1"></div>
   </section>
 
   <!-- MENU CONTENT CONTAINER -->
-  <main class="max-w-md mx-auto px-4 mt-4 space-y-6" id="menuContainer">
-    <!-- Menu categories and items rendered dynamically -->
-  </main>
+  <main class="max-w-md mx-auto px-4 mt-4 space-y-6" id="menuContainer"></main>
 
   <!-- ORDER SHORTLIST BOTTOM BAR -->
   <div id="shortlistBar" class="fixed bottom-0 left-0 right-0 bg-brandSurface/95 backdrop-blur-md border-t border-brandBorder p-4 hidden z-20 shadow-lg">
@@ -139,7 +136,7 @@
         <p class="text-xs text-brandMuted" id="shortlistCount">0 items selected</p>
         <p class="font-serif text-lg font-bold text-brandForest" id="shortlistTotal">Total: ₹0</p>
       </div>
-      <button onclick="openShortlistModal()" class="px-4 py-2 bg-brandForest text-white rounded-xl text-xs font-semibold hover:bg-brandSage transition shadow-sm">
+      <button type="button" onclick="openShortlistModal()" class="px-4 py-2 bg-brandForest text-white rounded-xl text-xs font-semibold hover:bg-brandSage transition shadow-sm">
         View Shortlist
       </button>
     </div>
@@ -153,8 +150,8 @@
       <div id="qrcode" class="p-3 bg-white rounded-xl inline-block border border-brandBorder shadow-inner"></div>
       <p class="text-[11px] text-brandSage font-mono break-all" id="currentUrlText"></p>
       <div class="flex gap-2">
-        <button onclick="downloadQr()" class="flex-1 py-2 bg-brandForest text-white rounded-xl text-xs font-semibold hover:bg-brandSage transition">Download QR</button>
-        <button onclick="closeQrModal()" class="px-3 py-2 border border-brandBorder text-brandForest rounded-xl text-xs">Close</button>
+        <button type="button" onclick="downloadQr()" class="flex-1 py-2 bg-brandForest text-white rounded-xl text-xs font-semibold hover:bg-brandSage transition">Download QR</button>
+        <button type="button" onclick="closeQrModal()" class="px-3 py-2 border border-brandBorder text-brandForest rounded-xl text-xs">Close</button>
       </div>
     </div>
   </div>
@@ -164,11 +161,9 @@
     <div class="bg-brandSurface border border-brandBorder rounded-2xl p-5 max-w-sm w-full space-y-4 shadow-xl">
       <div class="flex justify-between items-center">
         <h3 class="font-serif text-lg font-bold text-brandForest">Your Order Shortlist</h3>
-        <button onclick="closeShortlistModal()" class="text-brandMuted text-lg font-bold">&times;</button>
+        <button type="button" onclick="closeShortlistModal()" class="text-brandMuted text-lg font-bold leading-none">&times;</button>
       </div>
-      <div id="shortlistItems" class="max-h-60 overflow-y-auto space-y-2 divide-y divide-brandBorder text-xs text-brandForest">
-        <!-- Rendered items -->
-      </div>
+      <div id="shortlistItems" class="max-h-60 overflow-y-auto space-y-2 divide-y divide-brandBorder text-xs text-brandForest"></div>
       <div class="pt-2 border-t border-brandBorder flex justify-between items-center">
         <span class="font-serif font-bold text-brandForest">Total Amount:</span>
         <span id="modalTotal" class="font-serif font-bold text-brandAmber text-base">₹0</span>
@@ -187,7 +182,7 @@
           { id: 3, name: "Ukala (Healthy Herbal Tea)", price: 40, desc: "Jaggery, black pepper, tulsi & immunity spices.", bestseller: true },
           { id: 4, name: "Elaichi Special Chai", price: 35, desc: "Aromatic green cardamom infused milk tea.", bestseller: false },
           { id: 5, name: "Lemongrass Tea", price: 35, desc: "Zesty fresh lemongrass tea with black tea leaves.", bestseller: false },
-          { id: 6, name: "Swaraj Royal Dum Chai", price: 45, desc: "Slow slow-cooked rich saffron tea.", bestseller: true }
+          { id: 6, name: "Swaraj Royal Dum Chai", price: 45, desc: "Slow-cooked rich saffron tea.", bestseller: true }
         ]
       },
       {
@@ -222,7 +217,7 @@
       {
         category: "Maggi & Quick Snacks",
         items: [
-          { id: 21, name: "Classic Masala Maggi", price: 60, desc: "Original 2-minute noodles cooked with extra herbs.", bestseller: true },
+          { id: 21, name: "Classic Masala Maggi", price: 60, desc: "Original noodles cooked with extra herbs.", bestseller: true },
           { id: 22, name: "Veg Cheese Maggi", price: 90, desc: "Loaded with sweet corn, capsicum & grated cheese.", bestseller: true },
           { id: 23, name: "Peri Peri Fries", price: 95, desc: "Crispy french fries tossed in spicy peri peri seasoning.", bestseller: false },
           { id: 24, name: "Cheese Loaded Fries", price: 120, desc: "Golden fries smothered with warm liquid cheese sauce.", bestseller: false }
@@ -232,8 +227,8 @@
         category: "Sandwiches & Wraps",
         items: [
           { id: 25, name: "Veg Cheese Grilled Sandwich", price: 110, desc: "Triple layer bread filled with potato, veggies & cheese.", bestseller: true },
-          { id: 26, name: "Paneer Tikka Sandwich", price: 130, desc: "Marinated paneer cubes grilled with mint chutney.", bestseller: true },
-          { id: 27, name: "Corn & Cheese Wrap", price: 120, desc: "Tortilla wrapped with sweet corn, mayo & herbs.", bestseller: false }
+          { id: 26, name: "Corn & Cheese Wrap", price: 120, desc: "Tortilla wrapped with sweet corn, mayo & herbs.", bestseller: false },
+          { id: 27, name: "Aloo Masala Toast Sandwich", price: 85, desc: "Spiced potato stuffing grilled crisp with green chutney.", bestseller: true }
         ]
       },
       {
@@ -248,7 +243,7 @@
 
     let currentCategory = "All";
     let showBestsellersOnly = false;
-    let shortlist = {};
+    const shortlist = {};
 
     function initMenu() {
       renderCategoryPills();
@@ -259,13 +254,13 @@
     function renderCategoryPills() {
       const pillsContainer = document.getElementById('categoryPills');
       const categories = ["All", ...menuData.map(c => c.category)];
-      
-      pillsContainer.innerHTML = categories.map(cat => `
-        <button onclick="selectCategory('${cat}')" 
-          class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${currentCategory === cat ? 'bg-brandForest text-white border-brandForest' : 'bg-brandSurface text-brandForest border-brandBorder hover:border-brandSage'}">
-          ${cat}
-        </button>
-      `).join('');
+
+      pillsContainer.innerHTML = categories.map(cat => {
+        const active = currentCategory === cat;
+        const activeClasses = "bg-brandForest text-white border-brandForest";
+        const inactiveClasses = "bg-brandSurface text-brandForest border-brandBorder hover:border-brandSage";
+        return `<button type="button" onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${active ? activeClasses : inactiveClasses}">${cat}</button>`;
+      }).join('');
     }
 
     function selectCategory(cat) {
@@ -336,18 +331,134 @@
 
     function renderItemCard(item) {
       const qty = shortlist[item.id] || 0;
+      const badgeHtml = item.bestseller
+        ? '<span class="text-[9px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded">MUST TRY</span>'
+        : '';
+      const actionHtml = qty === 0
+        ? `<button type="button" onclick="updateQty(${item.id}, 1)" class="px-3 py-1 bg-brandSageLight text-brandForest border border-brandSage/30 rounded-lg text-xs font-semibold hover:bg-brandSage hover:text-white transition">+ Add</button>`
+        : `<div class="flex items-center space-x-2 border border-brandSage rounded-lg px-2 py-0.5 bg-brandSageLight">
+             <button type="button" onclick="updateQty(${item.id}, -1)" class="text-brandForest font-bold text-xs px-1">-</button>
+             <span class="text-xs font-bold text-brandForest">${qty}</span>
+             <button type="button" onclick="updateQty(${item.id}, 1)" class="text-brandForest font-bold text-xs px-1">+</button>
+           </div>`;
+
       return `
         <div class="bg-brandCard border border-brandBorder rounded-xl p-3.5 shadow-sm hover:shadow-md transition flex justify-between gap-3">
           <div class="space-y-1 flex-1">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <span class="veg-icon" title="Pure Veg"></span>
               <h3 class="font-semibold text-sm text-brandForest">${item.name}</h3>
-              ${item.bestseller ? '<span class="text-[9px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded">MUST TRY</span>' : ''}
+              ${badgeHtml}
             </div>
             <p class="text-xs text-brandMuted leading-relaxed">${item.desc}</p>
             <p class="font-serif font-bold text-sm text-brandAmber pt-1">₹${item.price}</p>
           </div>
-
           <div class="flex flex-col items-end justify-between">
-            ${qty === 0 ? `
-              <button onclick="updateQty(${item.id}, 1)" class="px-3 py-1 bg-brandSageLight text-brandForest border
+            ${actionHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateQty(id, change) {
+      shortlist[id] = (shortlist[id] || 0) + change;
+      if (shortlist[id] <= 0) delete shortlist[id];
+      renderMenu();
+      updateShortlistBar();
+    }
+
+    function updateShortlistBar() {
+      const bar = document.getElementById('shortlistBar');
+      let totalCount = 0;
+      let totalPrice = 0;
+
+      menuData.forEach(cat => {
+        cat.items.forEach(item => {
+          if (shortlist[item.id]) {
+            totalCount += shortlist[item.id];
+            totalPrice += item.price * shortlist[item.id];
+          }
+        });
+      });
+
+      if (totalCount > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('shortlistCount').innerText = `${totalCount} item${totalCount > 1 ? 's' : ''} added`;
+        document.getElementById('shortlistTotal').innerText = `Total: ₹${totalPrice}`;
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function openShortlistModal() {
+      const modal = document.getElementById('shortlistModal');
+      const container = document.getElementById('shortlistItems');
+      let html = '';
+      let totalPrice = 0;
+
+      menuData.forEach(cat => {
+        cat.items.forEach(item => {
+          if (shortlist[item.id]) {
+            const itemTotal = item.price * shortlist[item.id];
+            totalPrice += itemTotal;
+            html += `
+              <div class="flex justify-between items-center py-2">
+                <div>
+                  <p class="font-semibold text-brandForest">${item.name}</p>
+                  <p class="text-[10px] text-brandMuted">₹${item.price} x ${shortlist[item.id]}</p>
+                </div>
+                <span class="font-bold text-brandForest">₹${itemTotal}</span>
+              </div>
+            `;
+          }
+        });
+      });
+
+      container.innerHTML = html || '<p class="text-brandMuted text-center py-4">No items in shortlist.</p>';
+      document.getElementById('modalTotal').innerText = `₹${totalPrice}`;
+      modal.classList.remove('hidden');
+    }
+
+    function closeShortlistModal() {
+      document.getElementById('shortlistModal').classList.add('hidden');
+    }
+
+    function setupQr() {
+      if (typeof QRCode === 'undefined') return;
+      const currentUrl = window.location.href;
+      document.getElementById('currentUrlText').innerText = currentUrl;
+      const qrcodeContainer = document.getElementById("qrcode");
+      qrcodeContainer.innerHTML = "";
+      new QRCode(qrcodeContainer, {
+        text: currentUrl,
+        width: 140,
+        height: 140,
+        colorDark: "#1A2E22",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function openQrModal() {
+      setupQr();
+      document.getElementById('qrModal').classList.remove('hidden');
+    }
+
+    function closeQrModal() {
+      document.getElementById('qrModal').classList.add('hidden');
+    }
+
+    function downloadQr() {
+      const img = document.querySelector("#qrcode img");
+      if (img && img.src) {
+        const a = document.createElement("a");
+        a.href = img.src;
+        a.download = "Swaraj_Cafe_Table_QR.png";
+        a.click();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initMenu);
+  </script>
+</body>
+</html>
