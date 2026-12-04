@@ -71,22 +71,29 @@
 
   <!-- TOP HEADER -->
   <header class="sticky top-0 z-30 bg-[#F5F7F1]/95 backdrop-blur-md border-b border-brandBorder px-4 py-3">
-    <div class="max-w-md mx-auto flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-full bg-brandForest text-brandSurface font-serif text-xl font-bold flex items-center justify-center border border-brandSage/30 shadow-sm">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center space-x-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-full bg-brandForest text-brandSurface font-serif text-xl font-bold flex items-center justify-center border border-brandSage/30 shadow-sm shrink-0">
           S
         </div>
-        <div>
-          <h1 class="font-serif text-xl font-bold text-brandForest tracking-wide leading-tight">Swaraj Cafe</h1>
-          <p class="text-[11px] text-brandSage font-medium flex items-center gap-1">
-            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span> Open • Pure Veg Artisan Cafe
+        <div class="truncate">
+          <h1 class="font-serif text-lg sm:text-xl font-bold text-brandForest tracking-wide leading-tight truncate">Swaraj Cafe</h1>
+          <p class="text-[11px] text-brandSage font-medium flex items-center gap-1 truncate">
+            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse shrink-0"></span> Open • Pure Veg Cafe
           </p>
         </div>
       </div>
-      <button type="button" onclick="openQrModal()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-brandSageLight text-brandForest border border-brandSage/30 hover:bg-brandSage hover:text-white transition flex items-center gap-1">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
-        Table QR
-      </button>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="openStaffAuthModal()" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-full bg-brandForest text-white hover:bg-brandSage transition flex items-center gap-1 shadow-sm">
+          <span>Staff</span>
+          <span id="staffBadgeCount" class="hidden bg-brandAmber text-brandForest font-bold px-1.5 rounded-full text-[10px]">0</span>
+        </button>
+        <button type="button" onclick="openQrModal()" class="text-[11px] font-semibold px-2.5 py-1.5 rounded-full bg-brandSageLight text-brandForest border border-brandSage/30 hover:bg-brandSage hover:text-white transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+          QR
+        </button>
+      </div>
     </div>
   </header>
 
@@ -137,7 +144,7 @@
         <p class="font-serif text-lg font-bold text-brandForest" id="shortlistTotal">Total: ₹0</p>
       </div>
       <button type="button" onclick="openShortlistModal()" class="px-4 py-2 bg-brandForest text-white rounded-xl text-xs font-semibold hover:bg-brandSage transition shadow-sm">
-        View Shortlist
+        Confirm Order
       </button>
     </div>
   </div>
@@ -156,23 +163,91 @@
     </div>
   </div>
 
-  <!-- SHORTLIST MODAL -->
+  <!-- SHORTLIST & TABLE ORDER MODAL -->
   <div id="shortlistModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
     <div class="bg-brandSurface border border-brandBorder rounded-2xl p-5 max-w-sm w-full space-y-4 shadow-xl">
       <div class="flex justify-between items-center">
-        <h3 class="font-serif text-lg font-bold text-brandForest">Your Order Shortlist</h3>
+        <h3 class="font-serif text-lg font-bold text-brandForest">Confirm Your Order</h3>
         <button type="button" onclick="closeShortlistModal()" class="text-brandMuted text-lg font-bold leading-none">&times;</button>
       </div>
-      <div id="shortlistItems" class="max-h-60 overflow-y-auto space-y-2 divide-y divide-brandBorder text-xs text-brandForest"></div>
+
+      <div>
+        <label for="tableSelect" class="block text-xs font-semibold text-brandForest mb-1">Select Table Number</label>
+        <select id="tableSelect" class="w-full px-3 py-2 rounded-xl border border-brandBorder bg-brandBg text-sm font-medium text-brandForest focus:outline-none focus:border-brandSage">
+          <option value="Table 1">Table 1</option>
+          <option value="Table 2">Table 2</option>
+          <option value="Table 3">Table 3</option>
+          <option value="Table 4">Table 4</option>
+          <option value="Table 5">Table 5</option>
+          <option value="Table 6">Table 6</option>
+          <option value="Table 7">Table 7</option>
+          <option value="Table 8">Table 8</option>
+          <option value="Table 9">Table 9</option>
+          <option value="Table 10">Table 10</option>
+          <option value="Table 11">Table 11</option>
+          <option value="Table 12">Table 12</option>
+          <option value="Parcel / Takeaway">Parcel / Takeaway</option>
+        </select>
+      </div>
+
+      <div id="shortlistItems" class="max-h-52 overflow-y-auto space-y-2 divide-y divide-brandBorder text-xs text-brandForest"></div>
+
       <div class="pt-2 border-t border-brandBorder flex justify-between items-center">
         <span class="font-serif font-bold text-brandForest">Total Amount:</span>
         <span id="modalTotal" class="font-serif font-bold text-brandAmber text-base">₹0</span>
       </div>
-      <p class="text-[11px] text-brandMuted italic text-center">Show this shortlist to the cafe server to place your order.</p>
+
+      <button type="button" onclick="placeCustomerOrder()" class="w-full py-2.5 bg-brandForest text-white rounded-xl text-xs font-bold hover:bg-brandSage transition shadow-sm">
+        Place Order to Staff Section
+      </button>
+    </div>
+  </div>
+
+  <!-- ORDER PLACED SUCCESS TOAST -->
+  <div id="orderToast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-brandForest text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg hidden z-50 border border-brandAmber/50 whitespace-nowrap">
+    ✅ Order sent to Staff Section!
+  </div>
+
+  <!-- STAFF PASSCODE MODAL -->
+  <div id="staffAuthModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-brandSurface border border-brandBorder rounded-2xl p-6 max-w-xs w-full space-y-4 shadow-xl">
+      <div class="flex justify-between items-center">
+        <h3 class="font-serif text-lg font-bold text-brandForest">Staff Section Access</h3>
+        <button type="button" onclick="closeStaffAuthModal()" class="text-brandMuted text-lg font-bold leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-brandMuted">Enter staff passcode to view live table orders.</p>
+      <div>
+        <input type="password" id="staffPassInput" onkeydown="if(event.key==='Enter') verifyStaffPass()" placeholder="Enter passcode (e.g. SWARAJ)"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-brandBorder bg-brandBg text-sm text-brandForest focus:outline-none focus:border-brandSage uppercase">
+        <p id="staffAuthError" class="text-[11px] text-red-600 font-medium mt-1.5 hidden">Invalid passcode. Please try again.</p>
+      </div>
+      <button type="button" onclick="verifyStaffPass()" class="w-full py-2.5 bg-brandForest text-white rounded-xl text-xs font-bold hover:bg-brandSage transition">
+        Unlock Staff Section
+      </button>
+    </div>
+  </div>
+
+  <!-- STAFF SECTION MODAL -->
+  <div id="staffSectionModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-brandBg border border-brandBorder rounded-2xl p-5 max-w-md w-full max-h-[85vh] flex flex-col space-y-4 shadow-2xl">
+      <div class="flex justify-between items-center border-b border-brandBorder pb-3">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-brandForest">Staff Section</h3>
+          <p class="text-[11px] text-brandMuted">Active Table Orders • Tap Done to remove</p>
+        </div>
+        <button type="button" onclick="closeStaffSectionModal()" class="px-3 py-1 rounded-lg border border-brandBorder bg-brandSurface text-xs font-semibold text-brandForest hover:bg-brandSageLight">
+          Close
+        </button>
+      </div>
+
+      <div id="staffOrdersList" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
     </div>
   </div>
 
   <script>
+    const STAFF_PASSCODE = "SWARAJ";
+    const STORAGE_KEY = "swaraj_cafe_active_orders_v1";
+
     const menuData = [
       {
         category: "Signature Chai",
@@ -243,9 +318,39 @@
 
     let currentCategory = "All";
     let showBestsellersOnly = false;
-    const shortlist = {};
+    let shortlist = {};
+    let staffOrders = [];
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        staffOrders = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(staffOrders)) staffOrders = [];
+      } catch (e) {
+        staffOrders = [];
+      }
+      updateStaffBadge();
+    }
+
+    function saveOrders() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(staffOrders));
+      } catch (e) {}
+      updateStaffBadge();
+    }
+
+    function updateStaffBadge() {
+      const badge = document.getElementById('staffBadgeCount');
+      if (staffOrders.length > 0) {
+        badge.textContent = staffOrders.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
 
     function initMenu() {
+      loadOrders();
       renderCategoryPills();
       renderMenu();
       setupQr();
@@ -367,23 +472,39 @@
       updateShortlistBar();
     }
 
-    function updateShortlistBar() {
-      const bar = document.getElementById('shortlistBar');
-      let totalCount = 0;
+    function getShortlistDetails() {
+      const items = [];
       let totalPrice = 0;
+      let totalCount = 0;
 
       menuData.forEach(cat => {
         cat.items.forEach(item => {
-          if (shortlist[item.id]) {
-            totalCount += shortlist[item.id];
-            totalPrice += item.price * shortlist[item.id];
+          const qty = shortlist[item.id] || 0;
+          if (qty > 0) {
+            const lineTotal = item.price * qty;
+            totalPrice += lineTotal;
+            totalCount += qty;
+            items.push({
+              id: item.id,
+              name: item.name,
+              price: item.price,
+              qty,
+              lineTotal
+            });
           }
         });
       });
 
+      return { items, totalPrice, totalCount };
+    }
+
+    function updateShortlistBar() {
+      const bar = document.getElementById('shortlistBar');
+      const { totalCount, totalPrice } = getShortlistDetails();
+
       if (totalCount > 0) {
         bar.classList.remove('hidden');
-        document.getElementById('shortlistCount').innerText = `${totalCount} item${totalCount > 1 ? 's' : ''} added`;
+        document.getElementById('shortlistCount').innerText = `${totalCount} item${totalCount > 1 ? 's' : ''} selected`;
         document.getElementById('shortlistTotal').innerText = `Total: ₹${totalPrice}`;
       } else {
         bar.classList.add('hidden');
@@ -393,34 +514,133 @@
     function openShortlistModal() {
       const modal = document.getElementById('shortlistModal');
       const container = document.getElementById('shortlistItems');
-      let html = '';
-      let totalPrice = 0;
+      const { items, totalPrice } = getShortlistDetails();
 
-      menuData.forEach(cat => {
-        cat.items.forEach(item => {
-          if (shortlist[item.id]) {
-            const itemTotal = item.price * shortlist[item.id];
-            totalPrice += itemTotal;
-            html += `
-              <div class="flex justify-between items-center py-2">
-                <div>
-                  <p class="font-semibold text-brandForest">${item.name}</p>
-                  <p class="text-[10px] text-brandMuted">₹${item.price} x ${shortlist[item.id]}</p>
-                </div>
-                <span class="font-bold text-brandForest">₹${itemTotal}</span>
+      container.innerHTML = items.length
+        ? items.map(entry => `
+            <div class="flex justify-between items-center py-2">
+              <div>
+                <p class="font-semibold text-brandForest">${entry.name}</p>
+                <p class="text-[10px] text-brandMuted">₹${entry.price} × ${entry.qty}</p>
               </div>
-            `;
-          }
-        });
-      });
+              <span class="font-bold text-brandForest">₹${entry.lineTotal}</span>
+            </div>
+          `).join('')
+        : '<p class="text-brandMuted text-center py-4">No items in shortlist.</p>';
 
-      container.innerHTML = html || '<p class="text-brandMuted text-center py-4">No items in shortlist.</p>';
       document.getElementById('modalTotal').innerText = `₹${totalPrice}`;
       modal.classList.remove('hidden');
     }
 
     function closeShortlistModal() {
       document.getElementById('shortlistModal').classList.add('hidden');
+    }
+
+    function placeCustomerOrder() {
+      const { items, totalPrice } = getShortlistDetails();
+      if (!items.length) return;
+
+      const tableNo = document.getElementById('tableSelect').value;
+      const now = new Date();
+      const timeLabel = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const newOrder = {
+        id: "ORD-" + Date.now(),
+        table: tableNo,
+        time: timeLabel,
+        items,
+        total: totalPrice
+      };
+
+      staffOrders.unshift(newOrder);
+      saveOrders();
+
+      shortlist = {};
+      renderMenu();
+      updateShortlistBar();
+      closeShortlistModal();
+
+      const toast = document.getElementById('orderToast');
+      toast.textContent = `✅ Order sent for ${tableNo}!`;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function openStaffAuthModal() {
+      document.getElementById('staffPassInput').value = "";
+      document.getElementById('staffAuthError').classList.add('hidden');
+      document.getElementById('staffAuthModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('staffPassInput').focus(), 50);
+    }
+
+    function closeStaffAuthModal() {
+      document.getElementById('staffAuthModal').classList.add('hidden');
+    }
+
+    function verifyStaffPass() {
+      const entered = document.getElementById('staffPassInput').value.trim().toUpperCase();
+      if (entered === STAFF_PASSCODE) {
+        closeStaffAuthModal();
+        openStaffSectionModal();
+      } else {
+        document.getElementById('staffAuthError').classList.remove('hidden');
+      }
+    }
+
+    function openStaffSectionModal() {
+      loadOrders();
+      renderStaffOrders();
+      document.getElementById('staffSectionModal').classList.remove('hidden');
+    }
+
+    function closeStaffSectionModal() {
+      document.getElementById('staffSectionModal').classList.add('hidden');
+    }
+
+    function renderStaffOrders() {
+      const container = document.getElementById('staffOrdersList');
+      if (!staffOrders.length) {
+        container.innerHTML = `
+          <div class="bg-brandSurface border border-brandBorder rounded-xl p-8 text-center space-y-1">
+            <p class="text-sm font-semibold text-brandForest">No pending orders</p>
+            <p class="text-xs text-brandMuted">New customer table orders will appear here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = staffOrders.map(order => `
+        <div class="bg-brandSurface border border-brandBorder rounded-xl p-3.5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between border-b border-brandBorder pb-2">
+            <div>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-brandSageLight text-brandForest">${order.table}</span>
+              <span class="text-[11px] text-brandMuted ml-1.5">${order.time}</span>
+            </div>
+            <span class="font-serif font-bold text-sm text-brandAmber">₹${order.total}</span>
+          </div>
+
+          <ul class="space-y-1 text-xs text-brandForest">
+            ${order.items.map(it => `
+              <li class="flex justify-between">
+                <span><strong>${it.qty}×</strong> ${it.name}</span>
+                <span class="text-brandMuted">₹${it.lineTotal}</span>
+              </li>
+            `).join('')}
+          </ul>
+
+          <div class="pt-1 flex justify-end">
+            <button type="button" onclick="markOrderDone('${order.id}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition shadow-sm">
+              ✓ Done
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function markOrderDone(orderId) {
+      staffOrders = staffOrders.filter(o => o.id !== orderId);
+      saveOrders();
+      renderStaffOrders();
     }
 
     function setupQr() {
